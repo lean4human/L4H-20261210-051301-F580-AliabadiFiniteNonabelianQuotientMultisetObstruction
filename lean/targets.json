@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051301-F580-AliabadiFiniteNonabelianQuotientMultisetObstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every such group $G$ admit a multiset $A$ of elements of $G$, of cardinality $|G|$, satisfying the abelianization condition in $G_{\\mathrm{ab}}$\n$$\n\\prod_{a\\in A}\\pi(a)=1,\n$$\nwhere the product counts multiplicities, yet admitting no quotient realization? Explicitly, there must be no pair of bijections $b,c:\\{1,\\ldots,|G|\\}\\to G$ with\n$$\nA=\\{b(i)c(i)^{-1}:1\\le i\\le |G|\\}\n$$\nas multisets.",
+          "title": "Abelianization obstruction for quotient multisets in finite nonabelian groups (Aliabadi, Problem 7.6)",
+          "value": "Hall’s theorem makes the abelianization condition sufficient in finite abelian groups. An affirmative answer would therefore characterize finite abelian groups by the sufficiency of this condition for quotient-realizability, as stated immediately after Problem 7.6."
+        },
+        "zh": {
+          "statement": "对每个这样的群 $G$，是否都存在一个由 $G$ 中元素组成、基数为 $|G|$ 的多重集 $A$，在 $G_{\\mathrm{ab}}$ 中满足阿贝尔化条件\n$$\n\\prod_{a\\in A}\\pi(a)=1,\n$$\n其中乘积计入重数，但 $A$ 无法实现为商多重集？即不存在双射 $b,c:\\{1,\\ldots,|G|\\}\\to G$，使得\n$$\nA=\\{b(i)c(i)^{-1}:1\\le i\\le |G|\\}\n$$\n作为多重集成立。",
+          "title": "有限非阿贝尔群的商多重集障碍（Aliabadi，问题 7.6）",
+          "value": "Hall 定理表明，阿贝尔化条件对于有限阿贝尔群中的商实现是充分的。正如问题 7.6 之后的原文所述，肯定的答案将以该条件对商实现的充分性刻画有限阿贝尔群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi"
+        ],
+        "locator": "§7, Problem 7.6 and the following paragraph, printed p. 17 (PDF p. 17).",
+        "path": "README.md",
+        "prior_credit": "Aliabadi poses the universal question in Problem 7.6. Theorem 6.2 and Corollary 6.3 of the paper establish obstructions for an infinite family of finite nonabelian groups. The cited TrureTuring theorem D5.S3.FiniteGroups.AliabadiQuotientObstruction.exists_obstructed_multiset gives the full universal existence statement.",
+        "revision": "a048b177b101e1534df483e4531f3718e4fb69b5",
+        "sha256": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb"
+      },
+      "state": "preparing",
+      "target_digest": "7f41d01e976043e04af0860f351c065b3a60df7977aa287960d24377ba6493c5"
+    }
+  }
 }
