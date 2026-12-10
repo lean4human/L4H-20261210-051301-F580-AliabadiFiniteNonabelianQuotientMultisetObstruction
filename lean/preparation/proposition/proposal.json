@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be an arbitrary finite nonabelian group written multiplicatively, with identity $1$.",
+      "id": "finite-nonabelian-domain",
+      "lean_fragment": "∀ (G : Type u) [Group G] [Fintype G],\n    ¬ IsMulCommutative G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a multiset $A$ of elements of $G$, of cardinality $|G|$",
+      "id": "full-cardinality-multiset",
+      "lean_fragment": "∃ A : Multiset G, A.card = Fintype.card G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying the abelianization condition in $G_{\\mathrm{ab}}$\n$$\n\\prod_{a\\in A}\\pi(a)=1,\n$$\nwhere the product counts multiplicities",
+      "id": "canonical-projected-product",
+      "lean_fragment": "(A.map (Abelianization.of : G → Abelianization G)).prod = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admitting no quotient realization? Explicitly, there must be no pair of bijections $b,c:\\{1,\\ldots,|G|\\}\\to G$ with",
+      "id": "no-realizing-bijection-pair",
+      "lean_fragment": "¬ ∃ b c : Fin (Fintype.card G) → G,\n        Function.Bijective b ∧ Function.Bijective c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA=\\{b(i)c(i)^{-1}:1\\le i\\le |G|\\}\n$$\nas multisets.",
+      "id": "right-quotient-multiset-equality",
+      "lean_fragment": "A = (Finset.univ.val.map (fun i => b i * (c i)⁻¹))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a048b177b101e1534df483e4531f3718e4fb69b5",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative answer to Problem 7.6, giving a multiset of full group cardinality whose abelianized product is the identity and for which no pair of bijections realizes the right quotients.",
+      "credit": "Mohsen Aliabadi poses Problem 7.6 and establishes an infinite family of obstructions in Theorem 6.2 and Corollary 6.3 of the cited version. The fixed TrureTuring declaration exists_obstructed_multiset supplies the complete affirmative formal answer.",
+      "motivation": "Hall’s theorem makes the abelianization condition sufficient for finite abelian groups. Aliabadi asks whether it fails to be sufficient in every finite nonabelian group.",
+      "statement": "Does every such group $G$ admit a multiset $A$ of elements of $G$, of cardinality $|G|$, satisfying the abelianization condition in $G_{\\mathrm{ab}}$\n$$\n\\prod_{a\\in A}\\pi(a)=1,\n$$\nwhere the product counts multiplicities, yet admitting no quotient realization? Explicitly, there must be no pair of bijections $b,c:\\{1,\\ldots,|G|\\}\\to G$ with\n$$\nA=\\{b(i)c(i)^{-1}:1\\le i\\le |G|\\}\n$$\nas multisets.",
+      "title": "Abelianization obstruction for quotient multisets in finite nonabelian groups (Aliabadi, Problem 7.6)"
+    },
+    "zh": {
+      "contribution": "目标写出问题 7.6 的肯定命题。见证多重集的基数等于群的阶，按重数计算的投影像乘积为单位元，且不存在用逐项右商实现它的双射对。",
+      "credit": "Mohsen Aliabadi 在所引版本提出问题 7.6，并在定理 6.2 及推论 6.3 处理无限多个有限非阿贝尔群。完整肯定的形式化解答归于 TrureTuring 的固定声明 exists_obstructed_multiset。",
+      "motivation": "Hall 定理表明阿贝尔化条件对有限阿贝尔群中的商实现是充分的。Aliabadi 追问该条件在每个有限非阿贝尔群中是否都不充分。",
+      "statement": "对每个这样的群 $G$，是否都存在一个由 $G$ 中元素组成、基数为 $|G|$ 的多重集 $A$，在 $G_{\\mathrm{ab}}$ 中满足阿贝尔化条件\n$$\n\\prod_{a\\in A}\\pi(a)=1,\n$$\n其中乘积计入重数，但 $A$ 无法实现为商多重集？即不存在双射 $b,c:\\{1,\\ldots,|G|\\}\\to G$，使得\n$$\nA=\\{b(i)c(i)^{-1}:1\\le i\\le |G|\\}\n$$\n作为多重集成立。",
+      "title": "有限非阿贝尔群的商多重集障碍（Aliabadi，问题 7.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051301-F580-AliabadiFiniteNonabelianQuotientMultisetObstruction",
+  "review_scope": {
+    "boundary_cases": "Group carriers are inhabited. The noncommutativity premise excludes the trivial group and all abelian groups. Repeated entries, including repeated identities, are allowed. The ordered expression retains the inverse on c(i), and the full multiset retains every index.",
+    "correspondence": {
+      "conclusion": "The same witness A has full cardinality, has projected product equal to one, and admits no pair of bijections whose indexed right-quotient multiset equals A.",
+      "correspondence": "Fintype.card is group order, Multiset is counted with multiplicity, and Abelianization.of is the canonical quotient map. Reindexing by i ↦ i+1 identifies Fin n with the paper’s one-based index set, preserving the multiset collected by map.",
+      "definitions": "Section 2 sets multiplicative notation and cardinalities counted with multiplicity. Definition 2.1 specifies the two bijections and their literal right-quotient multiset. Proposition 2.3 identifies the canonical projection to G/[G,G].",
+      "hypotheses": "The outer binders allow an arbitrary finite group, and the implication antecedent is noncommutativity of multiplication. The cardinality and projected product are conjuncts of the witness, with no extra premise on G.",
+      "reviewer": "site-review-Vy4vw4DCT4LgSS1T6ZFUIa6lYeh3xdk7f54qZXxX7CI",
+      "scope": "The target takes the positive direction of the entire universal question, with no family restriction or product-one ordering in G. The paper’s Theorem 6.2 and Corollary 6.3 supply an infinite family, and the cited TrureTuring theorem covers the entire target.",
+      "source_statement": "Aliabadi asks in §7, Problem 7.6 of arXiv:2605.16478v2 whether every finite nonabelian group admits a multiset of cardinality |G| meeting the abelianization condition and failing quotient-realizability."
+    },
+    "dependencies": "Definitions and source meaning come from §2 and Problem 7.6. The frozen target imports Mathlib. The separate proof wrapper applies the fixed TrureTuring declaration to the complete telescope, and theorem verification is assigned to paper-proof CI.",
+    "domains": "The group carrier is Type u with Group and Fintype instances. A finite carrier admits a Fintype instance. The witness ranges over Multiset G, and both tested functions map Fin (Fintype.card G) into G.",
+    "nonvacuity": "The universal domain contains finite nonabelian examples such as the paper’s S₃. Actual bijections from a full-size enumeration exist, and the projected-product condition itself permits the full-size identity multiset.",
+    "preparer": "site-publication-a048b177b101e1534df483e4531f3718e4fb69b5",
+    "reviewer": "site-review-Vy4vw4DCT4LgSS1T6ZFUIa6lYeh3xdk7f54qZXxX7CI",
+    "source_sha256": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb",
+    "target_digest": "7f41d01e976043e04af0860f351c065b3a60df7977aa287960d24377ba6493c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi"
+    ],
+    "locator": "§7, Problem 7.6 and the following paragraph, printed p. 17 (PDF p. 17).",
+    "path": "README.md",
+    "prior_credit": "Aliabadi poses the universal question in Problem 7.6. Theorem 6.2 and Corollary 6.3 of the paper establish obstructions for an infinite family of finite nonabelian groups. The cited TrureTuring theorem D5.S3.FiniteGroups.AliabadiQuotientObstruction.exists_obstructed_multiset gives the full universal existence statement.",
+    "revision": "a048b177b101e1534df483e4531f3718e4fb69b5",
+    "sha256": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb"
+  },
+  "source_digest": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb",
+  "sources": {
+    "README.md": {
+      "sha256": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Fintype G],\n    ¬ IsMulCommutative G →\n    ∃ A : Multiset G, A.card = Fintype.card G ∧\n      (A.map (Abelianization.of : G → Abelianization G)).prod = 1 ∧\n      ¬ ∃ b c : Fin (Fintype.card G) → G,\n        Function.Bijective b ∧ Function.Bijective c ∧\n          A = (Finset.univ.val.map (fun i => b i * (c i)⁻¹))\n",
+    "state": "preparing",
+    "target_digest": "7f41d01e976043e04af0860f351c065b3a60df7977aa287960d24377ba6493c5"
+  },
+  "target_id": "proposition"
+}
