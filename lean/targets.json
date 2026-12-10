@@ -24,6 +24,30 @@
           "value": "Hall 定理表明，阿贝尔化条件对于有限阿贝尔群中的商实现是充分的。正如问题 7.6 之后的原文所述，肯定的答案将以该条件对商实现的充分性刻画有限阿贝尔群。"
         }
       },
+      "review": {
+        "boundary_cases": "Group carriers are inhabited. The noncommutativity premise excludes the trivial group and all abelian groups. Repeated entries, including repeated identities, are allowed. The ordered expression retains the inverse on c(i), and the full multiset retains every index.",
+        "correspondence": {
+          "conclusion": "The same witness A has full cardinality, has projected product equal to one, and admits no pair of bijections whose indexed right-quotient multiset equals A.",
+          "correspondence": "Fintype.card is group order, Multiset is counted with multiplicity, and Abelianization.of is the canonical quotient map. Reindexing by i ↦ i+1 identifies Fin n with the paper’s one-based index set, preserving the multiset collected by map.",
+          "definitions": "Section 2 sets multiplicative notation and cardinalities counted with multiplicity. Definition 2.1 specifies the two bijections and their literal right-quotient multiset. Proposition 2.3 identifies the canonical projection to G/[G,G].",
+          "hypotheses": "The outer binders allow an arbitrary finite group, and the implication antecedent is noncommutativity of multiplication. The cardinality and projected product are conjuncts of the witness, with no extra premise on G.",
+          "reviewer": "site-review-Vy4vw4DCT4LgSS1T6ZFUIa6lYeh3xdk7f54qZXxX7CI",
+          "scope": "The target takes the positive direction of the entire universal question, with no family restriction or product-one ordering in G. The paper’s Theorem 6.2 and Corollary 6.3 supply an infinite family, and the cited TrureTuring theorem covers the entire target.",
+          "source_statement": "Aliabadi asks in §7, Problem 7.6 of arXiv:2605.16478v2 whether every finite nonabelian group admits a multiset of cardinality |G| meeting the abelianization condition and failing quotient-realizability."
+        },
+        "dependencies": "Definitions and source meaning come from §2 and Problem 7.6. The frozen target imports Mathlib. The separate proof wrapper applies the fixed TrureTuring declaration to the complete telescope, and theorem verification is assigned to paper-proof CI.",
+        "domains": "The group carrier is Type u with Group and Fintype instances. A finite carrier admits a Fintype instance. The witness ranges over Multiset G, and both tested functions map Fin (Fintype.card G) into G.",
+        "evidence": {
+          "audit_sha256": "29d66be6533fd95a13db7f39ebb5f0cfe3fa8da9c82432a34c5eced657267068",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ad466fc8bffdcc615662c7daf0489a44f22dc80f01530b2b17ebc32f4caeeba"
+        },
+        "nonvacuity": "The universal domain contains finite nonabelian examples such as the paper’s S₃. Actual bijections from a full-size enumeration exist, and the projected-product condition itself permits the full-size identity multiset.",
+        "preparer": "site-publication-a048b177b101e1534df483e4531f3718e4fb69b5",
+        "reviewer": "site-review-Vy4vw4DCT4LgSS1T6ZFUIa6lYeh3xdk7f54qZXxX7CI",
+        "source_sha256": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb",
+        "target_digest": "7f41d01e976043e04af0860f351c065b3a60df7977aa287960d24377ba6493c5"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "a048b177b101e1534df483e4531f3718e4fb69b5",
         "sha256": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f41d01e976043e04af0860f351c065b3a60df7977aa287960d24377ba6493c5"
     }
   }
