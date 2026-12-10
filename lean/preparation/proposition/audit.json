@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group unit ensures an inhabited carrier. The one-element group and every other abelian group are excluded by the noncommutativity antecedent.",
+      "clause": "finite-nonabelian-domain",
+      "conclusion": "For each group in this domain, the implication requires existence of a witness meeting all three ensuing conjuncts for the same group.",
+      "definitions": "Group G is multiplicative and includes the unit. Fintype G supplies a finite enumeration, and IsMulCommutative G is the predicate that multiplication commutes on G.",
+      "dependencies": "The global conventions in §2 and the opening of Problem 7.6 give the domain. Group, Fintype and IsMulCommutative supply its Lean encoding.",
+      "hypotheses": "The domain is restricted by ¬ IsMulCommutative G exactly as required by the phrase finite nonabelian group. There are no further assumptions on its structure or order.",
+      "nonvacuity": "The source’s example S₃ is finite and nonabelian, so the class quantified over contains actual instances.",
+      "quantifiers": "The universal binder ranges over each carrier G and its group and finite-enumeration structures. The existential witness is chosen after this binder and the noncommutativity assumption.",
+      "scope_and_credit": "The quantifier is the full one posed by Aliabadi in Problem 7.6. Theorem 6.2 of the paper supplies an infinite family of examples within that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness cannot be empty because the order of a group is positive. The equality imposes no distinctness or exclusion of the identity.",
+      "clause": "full-cardinality-multiset",
+      "conclusion": "The first witness conjunct is the equality A.card = Fintype.card G, giving the full group size demanded in Problem 7.6.",
+      "definitions": "Multiset G stores elements of G with repetitions, and A.card counts their occurrences. Fintype.card G counts the elements of the finite group.",
+      "dependencies": "Problem 7.6 states the cardinality explicitly. The §2 convention and Definition 2.1 explain multiplicities, and Mathlib provides the two cardinality operations.",
+      "hypotheses": "The assumed group and finite enumeration determine G and its order. Exact cardinality is a requirement on the witness, with no extra assumption on the cardinality of the group.",
+      "nonvacuity": "A multiset consisting of the identity repeated |G| times meets the length and typing requirement. Other conjuncts decide whether a witness yields the obstruction.",
+      "quantifiers": "The existential quantifier for A is inside the universal group telescope. All later conjuncts concern that single witness A.",
+      "scope_and_credit": "The multiset and its size are the ones posed by Aliabadi. The fixed TrureTuring theorem concludes with exactly this cardinality for arbitrary finite nonabelian G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated entries each contribute a projected factor. The projected product is defined when the abelianization is trivial, in which case equality to one is automatic.",
+      "clause": "canonical-projected-product",
+      "conclusion": "The second witness conjunct is equality of the projected product with the identity of the abelianization. The assertion is about the projected multiset.",
+      "definitions": "Abelianization G is G/[G,G], Abelianization.of is its canonical homomorphism, and Multiset.map followed by prod multiplies the projected elements with their multiplicities.",
+      "dependencies": "Proposition 2.3 gives the canonical projection and the necessary condition. Mathlib supplies the abelianization, its map and the product of a multiset in a commutative group.",
+      "hypotheses": "Finiteness of the multiset and the commutative group structure of the codomain let the product be taken independently of the enumeration. The original group may be noncommutative.",
+      "nonvacuity": "The identity-only multiset of cardinality |G| has projected product one. The extra demand of failure of realization is the mathematical obstruction under review.",
+      "quantifiers": "The product is taken over all occurrences in the single witness A for G, after mapping by the fixed canonical projection for that G.",
+      "scope_and_credit": "Aliabadi uses the projected condition in Problem 7.6. The stronger product-one ordering seen in some of the paper’s examples is outside this stated conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reindexing reaches all |G| indices exactly once. The definition permits the two bijections to coincide, which gives identity at each index.",
+      "clause": "no-realizing-bijection-pair",
+      "conclusion": "The third witness conjunct is failure of quotient-realizability in the sense of Definition 2.1. It places the pair of bijections under a single negated existential.",
+      "definitions": "Both functions have domain Fin (Fintype.card G) and codomain G. Sending each zero-based index i to i+1 matches the paper’s one-based set of indices.",
+      "dependencies": "Definition 2.1 uses the pair of bijections directly. The Lean encoding uses Fin and Function.Bijective, so no permutation formulation needs to be assumed.",
+      "hypotheses": "A forbidden realization must use two actual bijections to G, as asserted by the two Function.Bijective predicates. The equality is tested for the same witness A.",
+      "nonvacuity": "Bijections from Fin (Fintype.card G) to G exist because both finite sets have the same cardinality. Failure of realization concerns the value multiset they yield.",
+      "quantifiers": "The negation encloses the existential quantifiers for both b and c and all the realization data. It therefore forbids every pair satisfying the two bijectivity tests and the equality.",
+      "scope_and_credit": "Definition 2.1 and Problem 7.6 are Aliabadi’s. The same negation over a double-bijection realization occurs in the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coinciding quotient values remain multiple entries. An index with b(i)=c(i) contributes the identity, and the order of factors is fixed even when multiplication is noncommutative.",
+      "clause": "right-quotient-multiset-equality",
+      "conclusion": "The equality inside the forbidden realization uses the right quotient b(i)c(i)⁻¹ in all three sources. The inverse applies just to c(i).",
+      "definitions": "Finset.univ.val supplies the multiset of indices and map replaces every index by b i * (c i)⁻¹. Multiset equality compares multiplicities without imposing an order on the indices.",
+      "dependencies": "The displayed multiset equality in Definition 2.1 fixes the product order. Finset.univ.val and Multiset.map enumerate and transport indices with the required multiplicities.",
+      "hypotheses": "The map has values in the original group G. The tested functions have the required common source and codomain, with both bijectivity hypotheses in the enclosing candidate realization.",
+      "nonvacuity": "Taking c=b yields the full multiset of identity entries and illustrates an actual realization tested by the negation. The condition compares all indices and their multiplicities.",
+      "quantifiers": "For any tested pair b and c, the equality collects exactly one term for each index in the common domain. This entire equality lies inside the negated existential.",
+      "scope_and_credit": "The literal quotient order and multiset equality are Aliabadi’s Definition 2.1. The frozen target and TrureTuring theorem use the same Lean expression.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ad466fc8bffdcc615662c7daf0489a44f22dc80f01530b2b17ebc32f4caeeba",
+  "repository": "lean4human/L4H-20261210-051301-F580-AliabadiFiniteNonabelianQuotientMultisetObstruction",
+  "reviewer_operation": "site-review-Vy4vw4DCT4LgSS1T6ZFUIa6lYeh3xdk7f54qZXxX7CI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 7.6, printed page 17, poses exactly one universal existence question. The frozen English statement and assumptions include the full finite nonabelian domain, multiset witness with cardinality |G|, projected product one with multiplicities, and absence of a pair of bijections producing that multiset as literal right quotients. The §2 conventions, Definition 2.1 and Proposition 2.3 give the interpretation of each expression. The paragraph following 7.6 records the classification consequence using Hall’s theorem, and the other problems in §7 have separate coordinates. The frozen Lean proposition encodes all witness conjuncts together with the outer quantifier, and the two one-based enumerations are transported to Fin of the same cardinality. The paper supplies a family of examples and leaves the universal question open in the cited version. The fixed TrureTuring declaration supplies the full affirmative result.",
+  "source_digest": "ad581535598828d35527850212b8ad6904d10d35ba59e69fb9deda64f07bbafb",
+  "target_id": "proposition"
+}
